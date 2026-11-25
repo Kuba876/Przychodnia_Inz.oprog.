@@ -1,0 +1,68 @@
+\section{Minimalny Zakres Produktu (MVP)}
+\justify \textbf{Idea MVP:} Nie budujemy od razu całego systemu opisanego w poprzednich sekcjach. Budujemy najmniejszą wersję, która działa end-to-end i realnie odciąża pracę rejestracji: znalezienie pacjenta, znalezienie wolnego terminu, zapisanie wizyty i przypisanie do niej sprzętu.
+
+\subsection*{Wartość dostarczana przez MVP}
+\justify Pracownik rejestracji obsługuje jedną wizytę w jednym miejscu, w czasie poniżej minuty, bez papierowego terminarza i bez dzwonienia do lekarza w sprawie sprzętu. Lekarz rano widzi swój plan dnia w systemie.
+
+\subsection*{Zakres MVP (must-have)}
+\begin{center}
+\begin{tabular}{|m{3em}|m{9em}|m{12em}|m{13em}|}
+	\hline
+	\rowcolor{lightgray} PU & Funkcja & Minimalny zakres & Kryterium akceptacji \\
+	\hline
+	8 & Rejestracja pacjenta & Dodanie pacjenta i zapisanie wizyty na wolnym terminie & Pacjent i wizyta widoczne w terminarzu po zapisie \\
+	\hline
+	2 & Sprawdzanie dostępności & Lista wolnych godzin lekarza w wybranym dniu & System pokazuje wolne terminy w $\leq$ 2 s \\
+	\hline
+	6 & Rezerwacja wyposażenia & Przypisanie dostępnego sprzętu do wizyty & Rezerwacja kolidująca terminem jest blokowana \\
+	\hline
+	9 & Wizyta lekarska (minimum) & Lekarz widzi plan dnia i zamyka wizytę & Status wizyty zmienia się na \textit{odbyta} \\
+	\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Minimalny model danych}
+\justify Tylko encje potrzebne do powyższych czterech przypadków:
+\begin{itemize}
+	\item Pacjent (id, imię, nazwisko, PESEL, telefon)
+	\item Lekarz (id, specjalizacja, godziny pracy)
+	\item Wizyta (id, data, godzina, status, pacjent\_id, lekarz\_id)
+	\item Wyposażenie (id, nazwa, status)
+	\item Rezerwacja (id, wyposażenie\_id, wizyta\_id, od, do)
+	\item Użytkownik (login, rola: rejestracja / lekarz / administrator)
+\end{itemize}
+
+\subsection*{Minimalny interfejs}
+\justify Trzy ekrany, bez wykresów i bez przeciągania elementów:
+\begin{enumerate}
+	\item Logowanie z wyborem roli.
+	\item Terminarz: wyszukanie pacjenta, wolne terminy, zapisanie wizyty.
+	\item Wyposażenie: lista sprzętu ze statusem i przypisanie do wizyty.
+\end{enumerate}
+
+\subsection*{Poza zakresem MVP}
+\begin{itemize}
+	\item Zakup, instalacja, przeglądy i naprawy wyposażenia (PU 3--5, 7).
+	\item Integracja z e-receptą, NFZ i skierowania (PU 10--11).
+	\item Powiadomienia, raporty, kody kreskowe, rozbudowane GUI, kopie zapasowe w tle.
+	\item Rozliczenia prywatne/NFZ -- poza pierwszą wersją.
+\end{itemize}
+
+\subsection*{Definicja ukończenia MVP}
+\begin{enumerate}
+	\item Pracownik dodaje pacjenta i rezerwuje wizytę w $\leq$ 1 minutę.
+	\item System nie pozwala zapisać dwóch wizyt na ten sam termin u tego samego lekarza.
+	\item Sprzęt da się przypisać do wizyty i jest zablokowany na jej czas.
+	\item Lekarz widzi plan dnia i zamyka wizytę.
+	\item Dane przetrwają restart aplikacji (trwały zapis w bazie).
+\end{enumerate}
+
+\subsection*{Kolejne iteracje}
+\begin{itemize}
+	\item Iteracja 2: dokumentacja wizyty, recepta, skierowanie.
+	\item Iteracja 3: zakup, instalacja, przeglądy i naprawy wyposażenia.
+	\item Iteracja 4: rozliczenia, raporty i powiadomienia.
+\end{itemize}
+
+\subsection*{Zrealizowany prototyp MVP}
+\justify Zakres z tabeli powyżej jest zaimplementowany jako działająca aplikacja w katalogu \texttt{mvp/} (Python, biblioteka standardowa, baza SQLite). Uruchomienie i dane demo opisuje plik \texttt{mvp/README.md}.
