@@ -4,10 +4,10 @@ Projekt zespołowy z przedmiotu **Inżynieria Oprogramowania**. Aplikacja wspier
 
 ## Zespół
 
-- **Jakub Daszewski** – współautor dokumentacji projektu; konto GitHub: [UZUPEŁNIĆ].
-- **Michał Kowalski** – numer albumu: **174693**; konto GitHub: [MichalKowalski0](https://github.com/MichalKowalski0).
-- Nazwa zespołu: 
-- Sposób kontaktu: 
+- **Jakub Daszewski** – numer albumu **179913**; 
+- **Michał Kowalski** – numer albumu: **174693**; 
+- Nazwa zespołu: **Kaczki**
+- Sposób kontaktu: **Poczta tradycyjna lub elektroniczna**
 
 Dane Michała Kowalskiego (numer albumu i konto GitHub) zostały uzupełnione na podstawie informacji przekazanych przez użytkownika. Pozostałe nieuzupełnione dane zespołu należy wpisać przed oddaniem projektu.
 
